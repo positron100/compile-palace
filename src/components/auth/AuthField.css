@@ -23,7 +23,9 @@
   position: relative;
   display: flex;
   border-radius: var(--cp-field-radius);
-  transition: translate 160ms ease, box-shadow 160ms ease, scale 120ms ease;
+  transition: translate var(--cp-dur-fast) var(--cp-ease-standard),
+    box-shadow var(--cp-dur-fast) var(--cp-ease-standard),
+    scale var(--cp-dur-fast) var(--cp-ease-press);
 }
 /* Lift is reserved for click/focus — hover carries the magnetic lean only
    (applied by useMagnetic straight to .auth-field__lift), never a shadow. */
@@ -56,7 +58,9 @@
   background-color: hsl(var(--background));
   color: hsl(var(--foreground));
   font-size: 0.9375rem;
-  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+  transition: border-color var(--cp-dur-fast) var(--cp-ease-standard),
+    box-shadow var(--cp-dur-fast) var(--cp-ease-standard),
+    background-color var(--cp-dur-fast) var(--cp-ease-standard);
 }
 .auth-field__control::placeholder {
   color: hsl(var(--muted-foreground));
@@ -113,7 +117,12 @@
   background: transparent;
   color: hsl(var(--muted-foreground));
   cursor: pointer;
-  transition: color 140ms ease, background-color 140ms ease;
+  transition: color var(--cp-dur-fast) var(--cp-ease-standard),
+    background-color var(--cp-dur-fast) var(--cp-ease-standard),
+    scale var(--cp-dur-fast) var(--cp-ease-press);
+}
+.auth-field__reveal:active {
+  scale: 0.96;
 }
 @media (hover: hover) {
   .auth-field__reveal:hover {

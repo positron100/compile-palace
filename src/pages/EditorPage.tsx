@@ -121,6 +121,60 @@ function EditorPage() {
     }
   }, [mobileMenuOpen]);
   const roomSheetRef = useRef<HTMLDivElement>(null);
+  const sheetSwipeRef = useRef<{ startX: number; startY: number; startTime: number; dragging: boolean }>({
+    startX: 0,
+    startY: 0,
+    startTime: 0,
+    dragging: false,
+  });
+
+  const handleSheetTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    const t = e.touches[0];
+    if (!t) return;
+    sheetSwipeRef.current = { startX: t.clientX, startY: t.clientY, startTime: performance.now(), dragging: false };
+  };
+
+  const handleSheetTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    const t = e.touches[0];
+    const el = roomSheetRef.current;
+    if (!t || !el) return;
+    const dx = t.clientX - sheetSwipeRef.current.startX;
+    const dy = t.clientY - sheetSwipeRef.current.startY;
+    if (!sheetSwipeRef.current.dragging) {
+      if (dx < -10 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+        sheetSwipeRef.current.dragging = true;
+      } else {
+        return;
+      }
+    }
+    if (!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      el.style.transition = "none";
+      el.style.transform = `translate3d(${Math.min(0, dx)}px, 0, 0)`;
+    }
+  };
+
+  const handleSheetTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    const el = roomSheetRef.current;
+    const wasDragging = sheetSwipeRef.current.dragging;
+    sheetSwipeRef.current.dragging = false;
+    if (!wasDragging) return;
+
+    const t = e.changedTouches[0];
+    const dx = t ? t.clientX - sheetSwipeRef.current.startX : 0;
+    const dt = Math.max(1, performance.now() - sheetSwipeRef.current.startTime);
+    const shouldClose = dx < -72 || dx / dt < -0.45;
+
+    if (el) {
+      el.style.transition = "";
+      el.style.transform = "";
+    }
+    if (shouldClose) {
+      setMobileMenuOpen(false);
+    } else if (el && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      el.style.transition = "transform var(--cp-dur-fast) var(--cp-ease-standard)";
+      el.addEventListener("transitionend", () => { el.style.transition = ""; }, { once: true });
+    }
+  };
   const [connectionStatus, setConnectionStatus] = useState("Connecting...");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarMode, setSidebarMode] = useState<"normal" | "floating">("normal");
@@ -988,6 +1042,10 @@ function EditorPage() {
             side="left"
             ref={roomSheetRef}
             className="editor-room-sheet w-[85vw] sm:w-[350px] p-0 glass-secondary flex flex-col"
+            onTouchStart={handleSheetTouchStart}
+            onTouchMove={handleSheetTouchMove}
+            onTouchEnd={handleSheetTouchEnd}
+            onTouchCancel={handleSheetTouchEnd}
             // Radix would focus the first control (Copy Room ID), whose
             // focus-triggered tooltip then sits open over the Room ID with
             // no way to dismiss it on touch. Focus the panel itself instead.

@@ -38,7 +38,7 @@ export function InlineSaveForm({ onSubmit }: InlineSaveFormProps) {
     // Autofocus the instant the expand animation starts (matches
     // SaveCodeDialog's own autoFocus behavior for the modal it replaces).
     inputRef.current?.focus();
-    const onDocClick = (e: MouseEvent) => {
+    const onDocPointerDown = (e: PointerEvent) => {
       if (rootRef.current && !rootRef.current.contains(e.target as Node)) close();
     };
     const onKeyDown = (e: KeyboardEvent) => {
@@ -47,10 +47,10 @@ export function InlineSaveForm({ onSubmit }: InlineSaveFormProps) {
         close();
       }
     };
-    document.addEventListener("mousedown", onDocClick);
+    document.addEventListener("pointerdown", onDocPointerDown);
     document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.removeEventListener("mousedown", onDocClick);
+      document.removeEventListener("pointerdown", onDocPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);

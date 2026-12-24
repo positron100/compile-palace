@@ -20,17 +20,19 @@ interface UseLiquidGlassOptions {
 export function useLiquidGlass<T extends HTMLElement>({ strength = 6, disabled = false }: UseLiquidGlassOptions = {}) {
   const ref = useRef<T | null>(null);
   const reduce = useReducedMotion();
+  const finePointerRef = useRef(false);
   const magneticEnabledRef = useRef(false);
 
   useEffect(() => {
-    magneticEnabledRef.current =
-      !reduce && !disabled && typeof window !== "undefined" && window.matchMedia?.("(pointer: fine)").matches;
+    const isFine = typeof window !== "undefined" && window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
+    finePointerRef.current = isFine;
+    magneticEnabledRef.current = !reduce && !disabled && isFine;
     if (!magneticEnabledRef.current && ref.current) ref.current.style.translate = "";
   }, [reduce, disabled]);
 
   const onMouseMove = useCallback(
     (e: MouseEvent) => {
-      if (!ref.current) return;
+      if (!finePointerRef.current || !ref.current) return;
       const rect = ref.current.getBoundingClientRect();
 
       const px = ((e.clientX - rect.left) / rect.width) * 100;

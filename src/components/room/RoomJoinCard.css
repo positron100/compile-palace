@@ -154,7 +154,10 @@
   border-radius: 9999px;
   color: hsl(var(--foreground));
   cursor: pointer;
-  transition: color 140ms ease;
+  transition: color var(--cp-dur-fast) var(--cp-ease-standard), scale var(--cp-dur-fast) var(--cp-ease-press);
+}
+.room-form__signout:active {
+  scale: 0.97;
 }
 @media (hover: hover) {
   .room-form__signout:hover {
@@ -226,6 +229,10 @@
   border: 0;
   padding: 0;
   cursor: pointer;
+  transition: opacity var(--cp-dur-fast) var(--cp-ease-standard);
+}
+.room-form__link:active {
+  opacity: 0.75;
 }
 @media (hover: hover) {
   .room-form__link:hover {
@@ -257,6 +264,9 @@
   }
   .room-stage__laptop {
     padding: 1.25rem 1rem 0.5rem;
+  }
+  .room-stage__laptop::before {
+    filter: blur(18px);
   }
   .room-stage__laptop .laptop-scene {
     max-width: 14rem;

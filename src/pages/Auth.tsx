@@ -16,6 +16,12 @@ const Auth = () => {
   const reduceMotion = useReducedMotion();
   const { user, loading } = useAuth();
   const [mode, setMode] = useState<AuthMode>('login');
+  const cubeConfigs = useRef(
+    Array.from({ length: 10 }).map(() => ({
+      i: Math.random() * 10 + 1,
+      j: Math.random() * 7 + 1,
+    }))
+  ).current;
   // 'mounting': Room Join content is in the DOM at its off-screen resting
   // position, still on the login/register curtain state — gives the CSS
   // transition a "before" frame. 'active': data-mode flips to "room" on the
@@ -96,12 +102,12 @@ const Auth = () => {
       {/* Subtle environmental layer — ambience, not the main visual story */}
       <div className="absolute inset-0 z-0 opacity-40">
         <ul className="squares">
-          {Array.from({ length: 10 }).map((_, idx) => (
+          {cubeConfigs.map((cfg, idx) => (
             <li
               key={idx}
               style={{
-                "--i": Math.random() * 10 + 1,
-                "--j": Math.random() * 7 + 1,
+                "--i": cfg.i,
+                "--j": cfg.j,
               } as React.CSSProperties}
               className="cp-preeditor-cube absolute list-none rounded-lg animate-float"
             />

@@ -23,6 +23,7 @@ export function AboutSection() {
     <section
       aria-labelledby="about-compile-palace"
       className="cp-atmosphere relative px-6 sm:px-8 py-16 sm:py-20"
+      style={{ contentVisibility: "auto", containIntrinsicSize: "auto 420px" }}
     >
       <div className="relative z-10 mx-auto w-full max-w-3xl">
         <h2 id="about-compile-palace" className="text-2xl sm:text-3xl font-bold text-foreground">

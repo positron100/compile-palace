@@ -68,6 +68,8 @@
   place-items: center;
   padding: 2rem clamp(1.5rem, 4vw, 3rem);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   transition: transform var(--dur-curtain) var(--ease-curtain), opacity var(--dur-curtain) var(--ease-curtain);
 }
 .auth-stage__form--register {
@@ -145,7 +147,6 @@
   clip-path: inset(0px round 0px);
   transition: transform var(--dur-curtain) var(--ease-curtain), border-radius var(--dur-curtain) var(--ease-curtain),
     background-color 260ms ease;
-  will-change: transform;
 }
 .auth-stage__curtain::before {
   content: "";
@@ -467,7 +468,11 @@
   font-weight: 500;
   font-size: 0.9375rem;
   cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, translate 140ms ease;
+  transition: background-color var(--cp-dur-fast) var(--cp-ease-standard),
+    border-color var(--cp-dur-fast) var(--cp-ease-standard),
+    box-shadow var(--cp-dur-fast) var(--cp-ease-standard),
+    translate var(--cp-dur-fast) var(--cp-ease-standard),
+    scale var(--cp-dur-fast) var(--cp-ease-press);
 }
 @media (hover: hover) {
   .auth-stage__cta:hover {
@@ -479,6 +484,7 @@
 }
 .auth-stage__cta:active {
   translate: 0;
+  scale: 0.975;
   box-shadow: inset 0 1px 3px hsl(222 84% 5% / 0.3);
 }
 .auth-stage__cta:focus-visible {

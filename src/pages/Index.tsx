@@ -32,6 +32,12 @@ const Index = () => {
   const [username, setUsername] = React.useState('');
   const [profile, setProfile] = useState<any>(null);
   const ctaMagnetic = useMagnetic<HTMLButtonElement>({ strength: 10 });
+  const cubeConfigs = useRef(
+    Array.from({ length: 6 }).map(() => ({
+      i: Math.random() * 10 + 1,
+      j: Math.random() * 7 + 1,
+    }))
+  ).current;
   const signingOutRef = useRef(false);
   // Sign-out doesn't change route (Room Join and Start both render at "/"),
   // so the swap is driven by AuthContext's `user` flipping to null — which
@@ -217,12 +223,12 @@ const Index = () => {
         {/* Subtle environmental layer — no longer the main visual story */}
         <div className="absolute inset-0 z-0 opacity-40">
           <ul className="squares">
-            {Array.from({ length: 6 }).map((_, idx) => (
+            {cubeConfigs.map((cfg, idx) => (
               <li
                 key={idx}
                 style={{
-                  "--i": Math.random() * 10 + 1,
-                  "--j": Math.random() * 7 + 1,
+                  "--i": cfg.i,
+                  "--j": cfg.j,
                 } as React.CSSProperties}
                 className="cp-preeditor-cube absolute list-none rounded-lg animate-float"
               />
@@ -265,12 +271,12 @@ const Index = () => {
       {/* Subtle environmental layer */}
       <div className="absolute inset-0 z-0 opacity-40">
         <ul className="squares">
-          {Array.from({ length: 6 }).map((_, idx) => (
+          {cubeConfigs.map((cfg, idx) => (
             <li
               key={idx}
               style={{
-                "--i": Math.random() * 10 + 1,
-                "--j": Math.random() * 7 + 1,
+                "--i": cfg.i,
+                "--j": cfg.j,
               } as React.CSSProperties}
               className="cp-preeditor-cube absolute list-none rounded-lg animate-float"
             />

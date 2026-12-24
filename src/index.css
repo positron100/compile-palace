@@ -97,20 +97,53 @@
 
   body {
     @apply bg-background text-foreground font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  [role="button"],
+  summary {
+    touch-action: manipulation;
   }
 }
 
 /* Animation for the background elements */
 @keyframes float {
   0% {
-    transform: translateY(0) rotate(0deg);
+    transform: translate3d(0, 0, 0) rotate(0deg);
     opacity: 0.7;
     border-radius: 10px;
   }
   100% {
-    transform: translateY(-100vh) rotate(360deg);
+    transform: translate3d(0, -100vh, 0) rotate(360deg);
     opacity: 0;
     border-radius: 50%;
+  }
+}
+
+@keyframes float-gpu {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(0, -100vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  .squares li,
+  .animate-float {
+    animation-name: float-gpu;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .squares li,
+  .animate-float {
+    animation: none !important;
   }
 }
 
@@ -535,6 +568,14 @@
 }
 
 :root {
+  /* Shared motion tokens */
+  --cp-dur-fast: 140ms;
+  --cp-dur-std: 220ms;
+  --cp-dur-panel: 280ms;
+  --cp-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --cp-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --cp-ease-press: cubic-bezier(0.22, 1, 0.36, 1);
+
   /* Shared control geometry — every pill field/submit across Login, Signup
      and Room Join reads these instead of repeating the numbers per file, so
      the three forms cannot drift apart. */
@@ -708,10 +749,9 @@
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  transform: translateY(4px) scale(0.97);
-  transition: opacity 180ms var(--cp-ease-standard, cubic-bezier(0.16, 1, 0.3, 1)),
-    transform 180ms var(--cp-ease-standard, cubic-bezier(0.16, 1, 0.3, 1));
-  will-change: transform, opacity;
+  transform: translate3d(0, 4px, 0) scale(0.97);
+  transition: opacity var(--cp-dur-fast) var(--cp-ease-standard),
+    transform var(--cp-dur-fast) var(--cp-ease-standard);
 }
 .dark .cp-tooltip {
   color: hsl(230 20% 92%);
@@ -742,6 +782,18 @@
   }
 }
 
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  :root {
+    --glass-blur: 8px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .cp-tooltip {
+    display: none !important;
+  }
+}
+
 /* Shared pill geometry + physical hover/press response, used across the
    auth forms and the start/join screens so buttons and fields read as one
    consistent control language. */
@@ -749,7 +801,11 @@
   border-radius: 9999px !important;
 }
 .cp-lift {
-  transition: translate 140ms ease, box-shadow 140ms ease;
+  transition: translate var(--cp-dur-fast) var(--cp-ease-standard),
+    scale var(--cp-dur-fast) var(--cp-ease-press),
+    box-shadow var(--cp-dur-fast) var(--cp-ease-standard),
+    background-color var(--cp-dur-fast) var(--cp-ease-standard),
+    opacity var(--cp-dur-fast) var(--cp-ease-standard);
 }
 /* Hover-capable pointers only: on touch, :hover sticks after a tap and would
    leave the button visibly lifted until something else is tapped. */
@@ -761,8 +817,44 @@
 }
 .cp-lift:active:not(:disabled) {
   translate: 0;
+  scale: 0.975;
   filter: brightness(0.96);
   box-shadow: 0 2px 6px -2px hsl(var(--cp-accent-deep) / 0.45);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cp-lift:active:not(:disabled) {
+    scale: 1;
+  }
+}
+
+/* Coordinated Sheet, DropdownMenu & Dialog motion */
+.cp-sheet-overlay[data-state="open"],
+.cp-sheet-content[data-state="open"] {
+  animation-duration: var(--cp-dur-panel) !important;
+  animation-timing-function: var(--cp-ease-standard) !important;
+}
+.cp-sheet-overlay[data-state="closed"],
+.cp-sheet-content[data-state="closed"] {
+  animation-duration: var(--cp-dur-std) !important;
+  animation-timing-function: var(--cp-ease-exit) !important;
+}
+.cp-menu-content[data-state="open"],
+.cp-dialog-content[data-state="open"] {
+  animation-duration: var(--cp-dur-std) !important;
+  animation-timing-function: var(--cp-ease-standard) !important;
+}
+.cp-menu-content[data-state="closed"],
+.cp-dialog-content[data-state="closed"] {
+  animation-duration: var(--cp-dur-fast) !important;
+  animation-timing-function: var(--cp-ease-exit) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cp-sheet-overlay[data-state],
+  .cp-sheet-content[data-state],
+  .cp-menu-content[data-state],
+  .cp-dialog-content[data-state] {
+    animation: none !important;
+  }
 }
 
 /* Primary accent CTAs (Login/Register submit, Join Room, Run, Start's

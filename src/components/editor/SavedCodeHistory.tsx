@@ -187,7 +187,7 @@ export function SavedCodeHistory({
       setCanScrollDown(el.scrollHeight - el.scrollTop - el.clientHeight > 4);
     };
     check();
-    el.addEventListener("scroll", check);
+    el.addEventListener("scroll", check, { passive: true });
     const ro = new ResizeObserver(check);
     ro.observe(el);
     return () => {
