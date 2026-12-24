@@ -714,6 +714,24 @@
 .cp-toast {
   max-width: 19rem;
 }
+@media (max-width: 600px) {
+  [data-sonner-toaster] {
+    --width: min(17.5rem, calc(100vw - 2rem)) !important;
+    width: var(--width) !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin-inline: auto !important;
+  }
+  [data-sonner-toaster] [data-sonner-toast].cp-sonner-toast {
+    width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+  }
+  .cp-toast {
+    max-width: min(17.5rem, calc(100vw - 2rem));
+    margin-inline: auto;
+  }
+}
 .cp-toast:not(.destructive) {
   background-color: var(--glass-secondary-bg) !important;
   border-color: var(--glass-secondary-border) !important;
