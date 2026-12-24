@@ -702,6 +702,18 @@
    same restrained enter/settle timing as the Room-Info content-settle
    pattern, replacing tailwindcss-animate's default slide/fade duration —
    still driven by radix's own `data-state`, no new animation engine. */
+.cp-toast,
+.cp-sonner-toast,
+[data-sonner-toast].cp-sonner-toast {
+  border-radius: 1.375rem !important;
+  corner-shape: squircle;
+}
+[data-sonner-toaster] {
+  --width: 19rem !important;
+}
+.cp-toast {
+  max-width: 19rem;
+}
 .cp-toast:not(.destructive) {
   background-color: var(--glass-secondary-bg) !important;
   border-color: var(--glass-secondary-border) !important;
